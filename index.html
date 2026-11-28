@@ -1,168 +1,303 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta property="og:title" content="העונה של פזית 🪷"><meta property="og:description" content="סדרה מקורית · 6 פרקים">
 <title>העונה של פזית</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700;800&display=swap">
 <style>
-/* Layout: a single-column "streaming app" season page; a lotus that blooms one petal per watched episode */
+/* Layout: an intro "screen", then a season page of illustrated episode posters; each opens a full-screen player with subtitles; a lotus blooms one petal per episode */
 :root{
-  --night:#1c1420;      /* plum night background */
-  --velvet:#2a1d2f;     /* card surface */
-  --lotus:#f3a6c0;      /* accent petal pink */
-  --mango:#f6b552;      /* warm secondary */
-  --cream:#f6ecf0;      /* text */
-  --mute:#b9a5b8;       /* secondary text */
-  --line:#46334a;
+  --night:#170f1b; --plum:#241828; --velvet:#2f2034; --line:#4a3550;
+  --lotus:#f5a3c0; --lotus2:#ffd4e3; --mango:#f8b54f; --teal:#7fd1c2;
+  --cream:#f8eef2; --mute:#bba6bb;
   --display:"Suez One","Assistant",Georgia,serif;
   --body:"Assistant","Segoe UI",Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0}
-html,body{background:var(--night)}
-body{margin:0;color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.6;direction:rtl;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
-.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+html,body{margin:0;background:var(--night);height:100%}
+body{color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.6;direction:rtl;overflow-x:hidden}
+button{font-family:inherit}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:26px 56px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 80% at 50% 30%,#3a1f3d 0%,var(--night) 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#intro .lotusbig{width:min(240px,62vw)}
+#intro .eyebrow{letter-spacing:.35em;font-size:13px;color:var(--mango);font-weight:800;opacity:0;animation:fade 1s .6s forwards}
+#intro h1{opacity:0;animation:rise 1.2s 1s forwards}
+#intro p{margin:0;color:var(--mute);opacity:0;animation:fade 1s 1.8s forwards}
+.play{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:var(--night);font-weight:800;font-size:18px;border-radius:12px;padding:12px 28px;opacity:0;animation:fade .8s 2.3s forwards;box-shadow:0 10px 40px -10px rgba(245,163,192,.6)}
+.play:hover{transform:scale(1.04)}
+.play:focus-visible{outline:3px solid var(--lotus);outline-offset:3px}
+.draw path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,12vw,68px);line-height:1;margin:0;text-wrap:balance}
+h1 span{background:linear-gradient(90deg,var(--lotus),var(--mango));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
 header{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.tag{font-size:13px;letter-spacing:.12em;color:var(--mango);font-weight:700}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,11vw,58px);line-height:1.05;margin:0;text-wrap:balance}
-h1 span{color:var(--lotus)}
-.sub{color:var(--mute);margin:0;max-width:36ch}
-svg.lotus{width:min(220px,60vw);height:auto;overflow:visible}
-.petal{fill:var(--velvet);stroke:var(--line);stroke-width:2;transition:fill .8s ease,stroke .8s ease,transform .8s ease;transform-box:fill-box;transform-origin:50% 100%}
-.petal.on{fill:var(--lotus);stroke:#ffd3e2}
-.petal.pop{animation:pop .9s ease}
-@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-.core{fill:var(--mango)}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--mango)}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--lotus);box-shadow:0 0 10px var(--lotus)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:13px;color:var(--mute)}
+.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.sub{color:var(--mute);margin:0;max-width:38ch}
+svg.lotus{width:min(200px,54vw);height:auto;overflow:visible}
+.petal{fill:var(--velvet);stroke:var(--line);stroke-width:2;transition:fill 1s ease,stroke 1s ease;transform-box:fill-box;transform-origin:50% 100%}
+.petal.on{fill:url(#pg);stroke:var(--lotus2)}
+.petal.pop{animation:pop 1s ease}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.glow{opacity:0;transition:opacity 1.5s}
+.done .glow{opacity:1}
+.prog{width:min(260px,70vw);display:flex;flex-direction:column;gap:6px;align-items:center}
+.bar{width:100%;height:6px;border-radius:9px;background:var(--velvet);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mango),var(--lotus));transition:width 1s ease}
 .count{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.eps{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
-.ep{background:var(--velvet);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.ep button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;padding:14px 16px}
-.ep button:focus-visible{outline:2px solid var(--lotus);outline-offset:-2px;border-radius:14px}
-.num{font-family:var(--display);font-size:22px;color:var(--mango);min-width:2ch;text-align:center}
-.t{min-width:0}
-.t b{display:block;font-size:18px}
-.t small{color:var(--mute);font-size:14px}
-.state{font-size:13px;color:var(--mute);white-space:nowrap}
-.ep.seen .state{color:var(--lotus)}
-.ep.locked{opacity:.55}
-.ep.locked button{cursor:default}
-.body{padding:0 16px 18px;display:flex;flex-direction:column;gap:12px}
-.body p{margin:0}
-.taste{border-top:1px dashed var(--line);padding-top:12px;color:var(--mango);font-weight:600}
-.taste::before{content:"הטעם שנשאר מהפרק";display:block;font-size:12px;letter-spacing:.08em;color:var(--mute);font-weight:600}
-.finale{background:linear-gradient(160deg,#3a2240,#2a1d2f 60%);border:1px solid var(--lotus);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;text-align:center}
-.finale h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(--lotus)}
+
+/* episodes */
+.sect{font-family:var(--display);font-size:22px;margin:0}
+.eps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;list-style:none}
+@media (max-width:440px){.eps{grid-template-columns:1fr}}
+.ep{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--plum);border:1px solid var(--line);position:relative;transition:transform .25s ease,box-shadow .25s ease;min-width:0}
+.ep:hover:not(.locked){transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(245,163,192,.45)}
+.ep:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+.ep svg{display:block;width:100%;height:auto;aspect-ratio:300/170}
+.ep .info{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.ep .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--mango)}
+.ep b{font-size:18px}
+.ep small{color:var(--mute);font-size:14px}
+.ep .chipstate{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(23,15,27,.75);backdrop-filter:blur(4px)}
+.ep.seen .chipstate{color:var(--lotus)}
+.ep.next .chipstate{color:var(--night);background:var(--mango)}
+.ep.locked{cursor:default}
+.ep.locked svg{filter:grayscale(.85) brightness(.45) blur(1.5px)}
+.ep.locked .info{opacity:.55}
+.ep .watched{position:absolute;bottom:0;right:0;height:4px;width:0;background:var(--lotus)}
+.ep.seen .watched{width:100%}
+
+/* player */
+#player{position:fixed;inset:0;z-index:30;background:rgba(10,6,12,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.screen{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--plum);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;animation:rise .45s ease}
+.screen svg{display:block;width:100%;height:auto;aspect-ratio:300/170}
+.pbody{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ptitle h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
+.ptitle span{font-size:13px;color:var(--mango);font-weight:800;white-space:nowrap}
+.timeline{height:4px;background:var(--velvet);border-radius:9px;overflow:hidden}
+.timeline b{display:block;height:100%;width:0;background:var(--lotus)}
+.subs{min-height:7.5em;display:flex;flex-direction:column;gap:6px}
+.subs p{margin:0;animation:rise .6s ease both}
+.taste{border:1px dashed var(--mango);border-radius:12px;padding:10px 14px;color:var(--mango);font-weight:700;animation:rise .7s ease both}
+.taste small{display:block;color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.1em}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.btn{all:unset;cursor:pointer;border-radius:10px;padding:9px 18px;font-weight:800;font-size:15px}
+.btn.pri{background:var(--cream);color:var(--night)}
+.btn.sec{border:1px solid var(--line);color:var(--cream)}
+.btn:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+.nextin{font-size:14px;color:var(--mute);align-self:center}
+
+/* finale */
+.finale{background:radial-gradient(130% 90% at 50% 0%,#4a2449,var(--plum) 70%);border:1px solid var(--lotus);border-radius:20px;padding:26px 18px;display:flex;flex-direction:column;gap:14px;text-align:center;animation:rise .8s ease both}
+.finale h2{font-family:var(--display);font-weight:400;font-size:34px;margin:0;color:var(--lotus)}
 .finale p{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .chip{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;background:var(--night)}
-.chip[aria-pressed="true"]{background:var(--lotus);color:var(--night);border-color:var(--lotus);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--lotus);color:var(--night);border-color:var(--lotus);font-weight:800}
 .chip:focus-visible{outline:2px solid var(--mango)}
-.copy{all:unset;cursor:pointer;align-self:center;background:var(--mango);color:var(--night);font-weight:700;border-radius:999px;padding:10px 22px}
-.copy[disabled]{opacity:.45;cursor:default}
-.copy:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.copy{all:unset;cursor:pointer;align-self:center;background:var(--mango);color:var(--night);font-weight:800;border-radius:999px;padding:10px 24px}
+.copy[disabled]{opacity:.4;cursor:default}
 .out{font-size:15px;color:var(--mute);user-select:all}
 .hint{font-size:14px;color:var(--mute);text-align:center;margin:0}
 footer{text-align:center;color:var(--mute);font-size:14px}
-@media (prefers-reduced-motion:reduce){.petal,.petal.pop{transition:none;animation:none}}
+.sound{all:unset;cursor:pointer;position:fixed;z-index:25;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(36,24,40,.8);border:1px solid var(--line);font-size:16px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 </head><body>
 
-<div class="wrap">
+<canvas id="sky"></canvas>
+<button class="sound" id="sound" aria-label="צליל">🔈</button>
+
+<div id="intro">
+  <svg class="lotusbig draw" viewBox="-110 -110 220 140" fill="none" stroke="#f5a3c0" stroke-width="2.5" stroke-linecap="round">
+    <path d="M0 10 C -24 -20 -16 -70 0 -92 C 16 -70 24 -20 0 10"/>
+    <path d="M-6 10 C -50 -6 -70 -50 -66 -78 C -40 -64 -18 -34 -6 10" style="animation-delay:.25s"/>
+    <path d="M6 10 C 50 -6 70 -50 66 -78 C 40 -64 18 -34 6 10" style="animation-delay:.25s"/>
+    <path d="M-10 12 C -60 10 -96 -14 -104 -36 C -70 -36 -36 -14 -10 12" style="animation-delay:.5s"/>
+    <path d="M10 12 C 60 10 96 -14 104 -36 C 70 -36 36 -14 10 12" style="animation-delay:.5s"/>
+    <path d="M-60 24 C -30 16 30 16 60 24" stroke="#f8b54f" style="animation-delay:.8s"/>
+  </svg>
+  <div class="eyebrow">סדרה מקורית</div>
+  <h1>העונה של <span>פזית</span></h1>
+  <p>6 פרקים · דרמה קומית · מבוסס על סיפור אמיתי</p>
+  <button class="play" id="start">▶ להתחיל לצפות</button>
+</div>
+
+<div class="page"><div class="wrap">
   <header>
-    <div class="tag">סדרה מקורית · עונה 1</div>
+    <div class="badge"><i></i>עונה 1 · עכשיו בצפייה</div>
     <h1>העונה של <span>פזית</span></h1>
-    <p class="sub">סדרה על מישהי שנשאבת לסיפורים, אוספת מהם טעמים ושאלות ולא אוהבת שהם נגמרים. אז הנה אחת שלא נגמרת</p>
-    <svg class="lotus" viewBox="-110 -110 220 150" aria-label="לוטוס שפורח עם כל פרק" role="img"><g id="petals"></g><ellipse class="core" cx="0" cy="12" rx="26" ry="9"></ellipse></svg>
-    <div class="count" id="count">0 מתוך 6 פרקים</div>
+    <div class="meta"><span>2026</span><span>6 פרקים</span><span>מתאים לבינג׳</span><span>🪷</span></div>
+    <p class="sub">סדרה על מישהי שנשאבת לסיפורים, אוספת מהם טעמים ושאלות ולא אוהבת שהם נגמרים. אז הנה סיפור אחד שלא נגמר</p>
+    <svg class="lotus" id="lotus" viewBox="-115 -115 230 150" role="img" aria-label="לוטוס שפורח עם כל פרק">
+      <defs>
+        <linearGradient id="pg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd4e3"/><stop offset="1" stop-color="#f07fa8"/></linearGradient>
+        <radialGradient id="gl"><stop offset="0" stop-color="#f5a3c0" stop-opacity=".55"/><stop offset="1" stop-color="#f5a3c0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle class="glow" cx="0" cy="-30" r="110" fill="url(#gl)"/>
+      <g id="petals"></g>
+      <ellipse cx="0" cy="14" rx="30" ry="9" fill="#f8b54f"/>
+      <path d="M-80 26 C -40 18 40 18 80 26" stroke="#7fd1c2" stroke-width="2" fill="none" opacity=".6"/>
+    </svg>
+    <div class="prog"><div class="bar"><b id="bar"></b></div><div class="count" id="count">0 מתוך 6 פרקים</div></div>
   </header>
 
-  <ol class="eps" id="eps"></ol>
-  <p class="hint" id="hint">כל פרק נפתח אחרי הקודם. לחצי על פרק 1 כדי להתחיל</p>
+  <h2 class="sect">פרקים</h2>
+  <ul class="eps" id="eps"></ul>
+  <p class="hint" id="hint">כל פרק נפתח אחרי הקודם. מתחילים מפרק 1</p>
 
   <section class="finale" id="finale" hidden>
     <h2>סוף עונה?</h2>
     <p>לא באמת. בסדרה הזו כל יום הוא פרק חדש והעונה הבאה כבר בכתיבה ✨</p>
-    <p>ומכיוון שהכי כיף לדבר על סיפור עם מי שראה אותו איתך</p>
+    <p>ומכיוון שהכי כיף לדבר על סיפור עם מי שצפה בו</p>
     <p><b>איזה פרק הכי אהבת?</b></p>
     <div class="chips" id="chips"></div>
     <button class="copy" id="copy" disabled>להעתיק ולשלוח לי</button>
     <div class="out" id="out" hidden></div>
+    <button class="btn sec" id="again" style="align-self:center">לצפות שוב מההתחלה</button>
   </section>
 
   <footer>נכתב במיוחד בשבילך 🪷</footer>
+</div></div>
+
+<div id="player" hidden role="dialog" aria-modal="true">
+  <div class="screen" id="screen"></div>
 </div>
 
 <script>
-const EPS=[
- {t:"הארון שסיפר סיפורים",s:"פרק סידורים עם הפתעות",b:"יום אחד, ארון אחד והרבה אוצרות ישנים. כל דבר שיצא מהמדף הביא איתו זיכרון קטן ונוסטלגיה גדולה. הגיבורה עומדת בהתחייבות שלה ומסיימת עם ארון מסודר ולב קצת מתגעגע",k:"דברים ישנים לא נעלמים. הם רק מחכים שמישהי תמצא אותם שוב"},
- {t:"מה שמחבק",s:"ערב של שמיכה ודמויות מוכרות",b:"יש ערבים שלא בא בהם להתחיל משהו חדש. הגיבורה חוזרת לסדרה שהיא כבר מכירה, לדמויות שמרגישות כמו חברים ולבדיחות שעדיין מצחיקות בפעם העשירית",k:"לפעמים הכי טוב זה לחזור הביתה, גם אם הבית הוא סדרה"},
- {t:"הקערה הכתומה",s:"פרק קצר ומתוק במיוחד",b:"קערה אחת מלאה מנגו, ספה אחת ו״רק עוד פרק אחד״ שהופך לשלושה. אף אחד לא מתלונן",k:"הרגעים הכי טובים ביום מגיעים לפעמים בקערה"},
- {t:"הופעת אורח",s:"שתי דמויות שגונבות את ההצגה",b:"בפרק הזה מגיעים ההורים, ומתברר שהם מדליקים, מצחיקים בלי להתאמץ ומלאים בחום",k:"עכשיו ברור מאיפה הגיע כל החן הזה"},
- {t:"הדייט האחרון",s:"פרק פרידה עמוק",b:"אחרי הרבה פרקים מגיע הסוף של chicken shop date. שיחה עמוקה על הרבה נושאים, דמעה אחת ופרידה שמרגישה כמו פרידה מחברה",k:"כשקשה להיפרד מסיפור זה סימן שהוא היה שווה כל דקה"},
- {t:"כאן אני",s:"הפרק שהכול מתחבר בו",b:"הגיבורה אוהבת סיפורים שגורמים לחשוב ולהרגיש, ספרים, מוזיקה, סדרות וסרטים. היא נשאבת לתוכם, לוקחת מכל אחד שיעור ושאלה, ואז הכי נהנית לדבר עליהם עם מי שחולק אותם",k:"wherever i go, here i am 🪷"}
+const ART=[
+// 1 wardrobe of treasures
+`<svg viewBox="0 0 300 170"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2340"/><stop offset="1" stop-color="#5b3550"/></linearGradient></defs><rect width="300" height="170" fill="url(#a1)"/><rect x="95" y="22" width="110" height="140" rx="6" fill="#8a5a44"/><rect x="101" y="28" width="98" height="128" fill="#2a1a24"/><rect x="101" y="70" width="98" height="5" fill="#8a5a44"/><rect x="101" y="112" width="98" height="5" fill="#8a5a44"/><path d="M95 26 L60 36 L60 152 L95 160Z" fill="#a06a50"/><path d="M205 26 L240 36 L240 152 L205 160Z" fill="#a06a50"/><circle cx="88" cy="94" r="3" fill="#f8b54f"/><circle cx="212" cy="94" r="3" fill="#f8b54f"/><rect x="110" y="50" width="24" height="20" rx="2" fill="#f5a3c0"/><rect x="140" y="40" width="18" height="30" rx="2" fill="#7fd1c2"/><rect x="163" y="54" width="28" height="16" rx="2" fill="#f8b54f"/><rect x="112" y="90" width="20" height="22" fill="#f8eef2" transform="rotate(-6 122 101)"/><rect x="115" y="93" width="14" height="12" fill="#7fd1c2" transform="rotate(-6 122 101)"/><circle cx="160" cy="100" r="11" fill="#f5a3c0"/><path d="M175 112 l8 -18 l8 18z" fill="#f8b54f"/><path d="M120 140 h60" stroke="#f5a3c0" stroke-width="6" stroke-linecap="round"/><g fill="#ffd4e3"><path d="M40 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/><path d="M262 58 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M252 128 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g></svg>`,
+// 2 comfort couch + tv
+`<svg viewBox="0 0 300 170"><defs><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a44"/><stop offset="1" stop-color="#3a2a4a"/></linearGradient><radialGradient id="tv"><stop offset="0" stop-color="#7fd1c2" stop-opacity=".5"/><stop offset="1" stop-color="#7fd1c2" stop-opacity="0"/></radialGradient></defs><rect width="300" height="170" fill="url(#a2)"/><circle cx="80" cy="60" r="70" fill="url(#tv)"/><rect x="40" y="30" width="80" height="54" rx="6" fill="#0d1220" stroke="#59607a" stroke-width="3"/><rect x="46" y="36" width="68" height="42" rx="3" fill="#7fd1c2" opacity=".85"/><path d="M80 64 c-8 -6 -14 -12 -8 -17 c4 -3 7 0 8 2 c1 -2 4 -5 8 -2 c6 5 0 11 -8 17z" fill="#f5a3c0"/><rect x="74" y="84" width="12" height="10" fill="#59607a"/><rect x="140" y="96" width="140" height="44" rx="14" fill="#a8577a"/><rect x="132" y="84" width="24" height="60" rx="10" fill="#8f4567"/><rect x="264" y="84" width="24" height="60" rx="10" fill="#8f4567"/><path d="M150 96 C 180 80 230 82 262 100 L 262 130 C 230 120 180 122 150 132Z" fill="#f8b54f"/><circle cx="200" cy="92" r="10" fill="#ffd4e3"/><path d="M150 140 h130" stroke="#5a2a44" stroke-width="6"/><g fill="#f8eef2" opacity=".8"><circle cx="230" cy="26" r="2"/><circle cx="260" cy="44" r="1.5"/><circle cx="190" cy="34" r="1.5"/></g></svg>`,
+// 3 mango bowl
+`<svg viewBox="0 0 300 170"><defs><radialGradient id="a3" cx=".5" cy=".4"><stop offset="0" stop-color="#6b3b2a"/><stop offset="1" stop-color="#2a1720"/></radialGradient></defs><rect width="300" height="170" fill="url(#a3)"/><ellipse cx="150" cy="140" rx="100" ry="14" fill="#1a0f14" opacity=".5"/><g fill="#f8b54f" stroke="#e08a2c" stroke-width="2"><rect x="100" y="62" width="26" height="26" rx="6"/><rect x="128" y="52" width="26" height="26" rx="6"/><rect x="156" y="58" width="26" height="26" rx="6"/><rect x="180" y="68" width="24" height="24" rx="6"/><rect x="114" y="40" width="24" height="24" rx="6"/><rect x="146" y="34" width="24" height="24" rx="6"/></g><path d="M80 80 H220 C 216 120 190 140 150 140 C 110 140 84 120 80 80Z" fill="#7fd1c2"/><path d="M80 80 H220" stroke="#bdeee5" stroke-width="5" stroke-linecap="round"/><path d="M95 100 q55 18 110 0" stroke="#f8eef2" stroke-width="3" fill="none" opacity=".5"/><path d="M226 30 c10 -10 24 -6 26 6 c-10 2 -20 0 -26 -6z" fill="#7fd1c2"/><g fill="#ffd4e3"><path d="M60 40 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M250 110 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g></svg>`,
+// 4 guest stars parents
+`<svg viewBox="0 0 300 170"><defs><linearGradient id="a4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2449"/><stop offset="1" stop-color="#2b3a5a"/></linearGradient></defs><rect width="300" height="170" fill="url(#a4)"/><path d="M40 170 L110 10 L130 170Z" fill="#f8b54f" opacity=".12"/><path d="M260 170 L190 10 L170 170Z" fill="#f5a3c0" opacity=".12"/><circle cx="118" cy="72" r="20" fill="#f3c9a8"/><path d="M98 66 q20 -30 40 0 q-6 -10 -20 -8 q-14 -2 -20 8z" fill="#5a3a2a"/><path d="M90 160 q28 -66 56 0z" fill="#f5a3c0"/><circle cx="182" cy="70" r="20" fill="#e9b896"/><path d="M164 62 q18 -20 36 0 v-6 q-18 -12 -36 0z" fill="#9aa0b0"/><path d="M154 160 q28 -66 56 0z" fill="#7fd1c2"/><rect x="170" y="66" width="10" height="6" rx="2" fill="none" stroke="#170f1b" stroke-width="2"/><rect x="184" y="66" width="10" height="6" rx="2" fill="none" stroke="#170f1b" stroke-width="2"/><path d="M150 38 c-6 -5 -10 -9 -6 -13 c3 -2 5 0 6 2 c1 -2 3 -4 6 -2 c4 4 0 8 -6 13z" fill="#f5a3c0"/><g fill="#f8b54f" font-size="20" font-family="serif"><text x="56" y="50">♪</text><text x="232" y="44">♫</text><text x="244" y="104">♪</text></g><path d="M20 22 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#ffd4e3"/></svg>`,
+// 5 last date
+`<svg viewBox="0 0 300 170"><defs><linearGradient id="a5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1d2a"/><stop offset="1" stop-color="#1c1420"/></linearGradient></defs><rect width="300" height="170" fill="url(#a5)"/><rect x="0" y="0" width="300" height="26" fill="#e33b4a"/><text x="150" y="18" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#f8eef2" letter-spacing="2">THE FINAL DATE</text><rect x="90" y="96" width="120" height="8" rx="3" fill="#c98a5a"/><rect x="146" y="104" width="8" height="44" fill="#c98a5a"/><path d="M118 96 v-16 h18 v16" fill="#f8eef2"/><path d="M136 84 q8 0 8 6 q0 6 -8 6" stroke="#f8eef2" stroke-width="3" fill="none"/><path d="M164 96 v-16 h18 v16" fill="#f8eef2"/><path d="M164 84 q-8 0 -8 6 q0 6 8 6" stroke="#f8eef2" stroke-width="3" fill="none"/><path d="M127 76 q3 -8 0 -14 M173 76 q3 -8 0 -14" stroke="#bba6bb" stroke-width="2" fill="none"/><path d="M40 150 v-50 q0 -14 14 -14 h18 v64" fill="#7fd1c2"/><path d="M260 150 v-50 q0 -14 -14 -14 h-18 v64" fill="#f5a3c0"/><rect x="196" y="82" width="18" height="14" rx="2" fill="#f8eef2"/><path d="M200 82 q5 -10 10 0" fill="#f8eef2"/><circle cx="150" cy="50" r="3" fill="#7fd1c2"/><path d="M150 53 q-3 6 0 8 q3 -2 0 -8z" fill="#7fd1c2"/></svg>`,
+// 6 here i am lotus on water
+`<svg viewBox="0 0 300 170"><defs><linearGradient id="a6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a40"/><stop offset=".6" stop-color="#5a2f5a"/><stop offset="1" stop-color="#1f3b48"/></linearGradient></defs><rect width="300" height="170" fill="url(#a6)"/><circle cx="230" cy="44" r="18" fill="#ffe9c9"/><circle cx="238" cy="40" r="16" fill="#3a2250"/><rect y="118" width="300" height="52" fill="#1f3b48"/><g stroke="#7fd1c2" stroke-width="2" opacity=".5"><path d="M30 134 h40 M110 146 h60 M200 132 h50 M60 156 h40 M220 158 h40"/></g><ellipse cx="150" cy="122" rx="56" ry="8" fill="#2f6a5a"/><g transform="translate(150 118) scale(.62)"><path d="M0 0 C -24 -30 -16 -80 0 -102 C 16 -80 24 -30 0 0Z" fill="#f07fa8"/><path d="M-4 0 C -50 -16 -70 -60 -66 -88 C -40 -74 -18 -44 -4 0Z" fill="#f5a3c0"/><path d="M4 0 C 50 -16 70 -60 66 -88 C 40 -74 18 -44 4 0Z" fill="#f5a3c0"/><path d="M-8 2 C -60 0 -96 -24 -104 -46 C -70 -46 -36 -24 -8 2Z" fill="#ffd4e3"/><path d="M8 2 C 60 0 96 -24 104 -46 C 70 -46 36 -24 8 2Z" fill="#ffd4e3"/></g><g fill="#f8eef2"><circle cx="40" cy="30" r="1.6"/><circle cx="80" cy="60" r="1.2"/><circle cx="120" cy="22" r="1.4"/><circle cx="180" cy="70" r="1.2"/><circle cx="270" cy="90" r="1.4"/></g></svg>`
 ];
-let seen=0, fav=null;
-try{seen=Math.min(EPS.length,parseInt(localStorage.getItem("pz-seen")||"0",10)||0)}catch(e){}
+const EPS=[
+ {t:"הארון שסיפר סיפורים",s:"פרק סידורים עם הפתעות",len:"42 דק׳",
+  lines:["יום אחד. ארון אחד. הרבה אוצרות ישנים","כל דבר שיצא מהמדף הביא איתו זיכרון קטן ונוסטלגיה גדולה","והגיבורה? עומדת בהתחייבות שלה עד הסוף ומסיימת עם ארון מסודר ולב קצת מתגעגע"],
+  k:"דברים ישנים לא נעלמים. הם רק מחכים שמישהי תמצא אותם שוב"},
+ {t:"מה שמחבק",s:"ערב של שמיכה ודמויות מוכרות",len:"38 דק׳",
+  lines:["יש ערבים שלא בא בהם להתחיל משהו חדש","אז חוזרים לסדרה שכבר מכירים בעל פה","לדמויות שמרגישות כמו חברים ולבדיחות שמצחיקות גם בפעם העשירית"],
+  k:"לפעמים הכי טוב זה לחזור הביתה, גם אם הבית הוא סדרה"},
+ {t:"הקערה הכתומה",s:"פרק קצר ומתוק במיוחד",len:"21 דק׳",
+  lines:["קערה אחת מלאה מנגו","ספה אחת","ו״רק עוד פרק אחד״ שהופך לשלושה. אף אחד לא מתלונן"],
+  k:"הרגעים הכי טובים ביום מגיעים לפעמים בקערה"},
+ {t:"הופעת אורח",s:"שתי דמויות שגונבות את ההצגה",len:"44 דק׳",
+  lines:["בפרק הזה מגיעים ההורים","ומתברר שהם מדליקים לגמרי","מצחיקים בלי להתאמץ ומלאים בחום"],
+  k:"עכשיו ברור מאיפה הגיע כל החן הזה"},
+ {t:"הדייט האחרון",s:"פרק פרידה עמוק",len:"51 דק׳",
+  lines:["אחרי הרבה פרקים מגיע הסוף של chicken shop date","שיחה עמוקה על הרבה נושאים ודמעה אחת","ופרידה שמרגישה כמו פרידה מחברה"],
+  k:"כשקשה להיפרד מסיפור זה סימן שהוא היה שווה כל דקה"},
+ {t:"כאן אני",s:"הפרק שהכול מתחבר בו",len:"60 דק׳",
+  lines:["הגיבורה אוהבת סיפורים שגורמים לחשוב ולהרגיש","ספרים, מוזיקה, סדרות וסרטים. היא נשאבת לתוכם ולוקחת מכל אחד שיעור ושאלה","ואז הכי נהנית לדבר עליהם עם מי שחולק אותם"],
+  k:"wherever i go, here i am 🪷"}
+];
+let seen=0,fav=null,soundOn=true,timers=[];
+try{seen=Math.min(6,parseInt(localStorage.getItem("pz-seen")||"0",10)||0)}catch(e){}
 
-// lotus petals
-const g=document.getElementById("petals");
-const angles=[-75,-45,-15,15,45,75];
-const order=[2,3,1,4,0,5];
-angles.forEach((a,i)=>{
-  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
-  p.setAttribute("d","M0 10 C -26 -20 -18 -70 0 -92 C 18 -70 26 -20 0 10 Z");
-  p.setAttribute("transform","rotate("+a+")");
-  p.setAttribute("class","petal");p.id="pt"+i;g.appendChild(p);
-});
-// middle petal on top
-const mid=document.createElementNS("http://www.w3.org/2000/svg","path");
-mid.setAttribute("d","M0 12 C -22 -20 -14 -66 0 -86 C 14 -66 22 -20 0 12 Z");mid.setAttribute("class","petal");mid.id="ptm";g.appendChild(mid);
+/* sound */
+let ac=null;
+function chime(notes){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;
+  notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.14);g.gain.linearRampToValueAtTime(.12,t0+i*.14+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.14+1.4);o.connect(g).connect(ac.destination);o.start(t0+i*.14);o.stop(t0+i*.14+1.5)})}catch(e){}}
+const sb=document.getElementById("sound");
+sb.onclick=()=>{soundOn=!soundOn;sb.textContent=soundOn?"🔈":"🔇"};
 
+/* sky: drifting petals */
+const cv=document.getElementById("sky"),cx=cv.getContext("2d");let W,H,P=[];const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px"}
+addEventListener("resize",rs);rs();
+function petal(burst){return{x:Math.random()*W,y:burst?-20*devicePixelRatio-Math.random()*H*.5:Math.random()*H,r:(4+Math.random()*6)*devicePixelRatio,v:(.25+Math.random()*.5)*devicePixelRatio*(burst?3:1),a:Math.random()*6,s:(Math.random()-.5)*.02,c:["#f5a3c0","#ffd4e3","#f8b54f"][Math.random()*3|0],o:burst?.9:.25+Math.random()*.25,b:burst}}
+for(let i=0;i<22;i++)P.push(petal(false));
+function loop(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a)*.6*devicePixelRatio;p.a+=p.s+.01;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=p.o;cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,7);cx.fill();cx.restore();if(p.y>H+20){if(p.b)p.dead=1;else{p.y=-20;p.x=Math.random()*W}}});P=P.filter(p=>!p.dead);requestAnimationFrame(loop)}
+if(!reduce)loop();
+function rain(n){if(reduce)return;for(let i=0;i<n;i++)P.push(petal(true))}
+
+/* lotus */
+const g=document.getElementById("petals"),NS="http://www.w3.org/2000/svg";
+const defs=[["M-10 12 C -60 10 -96 -14 -104 -36 C -70 -36 -36 -14 -10 12Z"],["M10 12 C 60 10 96 -14 104 -36 C 70 -36 36 -14 10 12Z"],["M-6 10 C -50 -6 -70 -50 -66 -78 C -40 -64 -18 -34 -6 10Z"],["M6 10 C 50 -6 70 -50 66 -78 C 40 -64 18 -34 6 10Z"],["M-3 10 C -30 -14 -30 -60 -14 -92 C -4 -60 0 -30 -3 10Z"],["M3 10 C 30 -14 30 -60 14 -92 C 4 -60 0 -30 3 10Z"]];
+defs.forEach((d,i)=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d[0]);p.setAttribute("class","petal");p.id="pt"+i;g.appendChild(p)});
+const mid=document.createElementNS(NS,"path");mid.setAttribute("d","M0 12 C -22 -20 -14 -70 0 -98 C 14 -70 22 -20 0 12Z");mid.setAttribute("class","petal");mid.id="ptm";g.appendChild(mid);
+
+/* episodes grid */
 const list=document.getElementById("eps");
-EPS.forEach((e,i)=>{
-  const li=document.createElement("li");li.className="ep";li.id="ep"+i;
-  li.innerHTML='<button aria-expanded="false"><span class="num">'+(i+1)+'</span><span class="t"><b>'+e.t+'</b><small>'+e.s+'</small></span><span class="state"></span></button><div class="body" hidden><p>'+e.b+'</p><p class="taste">'+e.k+'</p></div>';
-  li.querySelector("button").addEventListener("click",()=>open(i));
-  list.appendChild(li);
-});
+EPS.forEach((e,i)=>{const li=document.createElement("li");li.style.display="contents";
+  li.innerHTML='<button class="ep" id="ep'+i+'">'+ART[i]+'<span class="chipstate"></span><span class="info"><span class="n">פרק '+(i+1)+' · '+e.len+'</span><b>'+e.t+'</b><small>'+e.s+'</small></span><span class="watched"></span></button>';
+  li.querySelector("button").addEventListener("click",()=>play(i));list.appendChild(li)});
 
-function petalFor(n){return n>=6?"ptm":"pt"+order[n]}
 function render(pop){
-  EPS.forEach((e,i)=>{
-    const li=document.getElementById("ep"+i);
-    li.classList.toggle("seen",i<seen);
-    li.classList.toggle("locked",i>seen);
-    li.querySelector(".state").textContent=i<seen?"נצפה 🪷":(i===seen?"▶ לצפייה":"🔒");
-  });
-  for(let n=0;n<6;n++){document.getElementById("pt"+order[n]).classList.toggle("on",n<seen)}
+  EPS.forEach((e,i)=>{const b=document.getElementById("ep"+i);b.classList.toggle("seen",i<seen);b.classList.toggle("next",i===seen);b.classList.toggle("locked",i>seen);
+    b.querySelector(".chipstate").textContent=i<seen?"נצפה 🪷":(i===seen?"▶ לצפייה":"🔒 בקרוב");b.setAttribute("aria-disabled",String(i>seen))});
+  for(let n=0;n<6;n++)document.getElementById("pt"+n).classList.toggle("on",n<seen);
   document.getElementById("ptm").classList.toggle("on",seen>=6);
-  if(pop!=null){const el=document.getElementById(petalFor(pop));el.classList.remove("pop");void el.getBBox();el.classList.add("pop");
-    if(seen>=6){const m=document.getElementById("ptm");m.classList.add("pop")}}
+  document.getElementById("lotus").classList.toggle("done",seen>=6);
+  if(pop!=null){const el=document.getElementById(seen>=6?"ptm":"pt"+pop);el.classList.remove("pop");void el.getBBox();el.classList.add("pop")}
+  document.getElementById("bar").style.width=(seen/6*100)+"%";
   document.getElementById("count").textContent=seen+" מתוך 6 פרקים"+(seen>=6?" · הלוטוס פרח":"");
   document.getElementById("finale").hidden=seen<6;
-  document.getElementById("hint").hidden=seen>=6;
-  if(seen>0&&seen<6)document.getElementById("hint").textContent="פרק "+(seen+1)+" מחכה לך";
-}
-function open(i){
-  if(i>seen)return;
-  const li=document.getElementById("ep"+i),b=li.querySelector(".body"),btn=li.querySelector("button");
-  const willOpen=b.hidden;b.hidden=!willOpen;btn.setAttribute("aria-expanded",String(willOpen));
-  if(willOpen&&i===seen){seen++;try{localStorage.setItem("pz-seen",String(seen))}catch(e){}render(i);
-    if(seen>=6)setTimeout(()=>document.getElementById("finale").scrollIntoView({behavior:"smooth",block:"center"}),900);}
+  const h=document.getElementById("hint");h.hidden=seen>=6;if(seen>0&&seen<6)h.textContent="פרק "+(seen+1)+" מחכה לך";
 }
 
+/* player */
+const player=document.getElementById("player"),screen=document.getElementById("screen");
+function clear(){timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]}
+function close(){clear();player.hidden=true;document.body.style.overflow=""}
+function play(i){
+  if(i>seen)return;clear();
+  const e=EPS[i];
+  screen.innerHTML=ART[i]+'<div class="pbody"><div class="ptitle"><h3>'+e.t+'</h3><span>פרק '+(i+1)+'</span></div><div class="timeline"><b id="tl"></b></div><div class="subs" id="subs"></div><div id="tasteBox"></div><div class="ctrls" id="ctrls"><button class="btn sec" id="skip">לדלג</button><button class="btn sec" id="x">לסגור</button></div></div>';
+  player.hidden=false;document.body.style.overflow="hidden";
+  document.getElementById("x").onclick=close;
+  const subs=document.getElementById("subs"),tl=document.getElementById("tl");
+  const step=1700,total=e.lines.length*step+600;let t0=performance.now();
+  const iv=setInterval(()=>{tl.style.width=Math.min(100,(performance.now()-t0)/total*100)+"%"},60);timers.push(iv);
+  e.lines.forEach((l,j)=>timers.push(setTimeout(()=>{const p=document.createElement("p");p.textContent=l;subs.appendChild(p)},300+j*step)));
+  const finish=()=>{clear();tl.style.width="100%";subs.innerHTML="";e.lines.forEach(l=>{const p=document.createElement("p");p.textContent=l;p.style.animation="none";subs.appendChild(p)});
+    document.getElementById("tasteBox").innerHTML='<div class="taste"><small>הטעם שנשאר מהפרק</small>'+e.k+'</div>';
+    const first=i===seen;
+    if(first){seen++;try{localStorage.setItem("pz-seen",String(seen))}catch(x){}render(i);chime(seen>=6?[523,659,784,1047]:[659,880]);rain(seen>=6?80:14)}
+    const c=document.getElementById("ctrls");
+    if(i<5){c.innerHTML='<button class="btn pri" id="nx">▶ לפרק הבא</button><button class="btn sec" id="x2">לסגור</button><span class="nextin" id="ni"></span>';
+      document.getElementById("nx").onclick=()=>play(i+1);document.getElementById("x2").onclick=close;
+      if(first){let s=8;const ni=document.getElementById("ni");ni.textContent="הפרק הבא מתחיל בעוד "+s;const cd=setInterval(()=>{s--;if(s<=0){play(i+1)}else ni.textContent="הפרק הבא מתחיל בעוד "+s},1000);timers.push(cd)}
+    }else{c.innerHTML='<button class="btn pri" id="fin">לראות את הסיום ✨</button>';document.getElementById("fin").onclick=()=>{close();setTimeout(()=>document.getElementById("finale").scrollIntoView({behavior:"smooth",block:"center"}),150)}}
+  };
+  document.getElementById("skip").onclick=finish;
+  timers.push(setTimeout(finish,total));
+}
+player.addEventListener("click",ev=>{if(ev.target===player)close()});
+addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!player.hidden)close()});
+
+/* intro */
+document.getElementById("start").onclick=()=>{chime([392,523,659]);const it=document.getElementById("intro");it.style.transition="opacity .8s";it.style.opacity="0";setTimeout(()=>{it.hidden=true},800);rain(20)};
+
+/* finale */
 const chips=document.getElementById("chips"),copy=document.getElementById("copy"),out=document.getElementById("out");
 EPS.forEach((e,i)=>{const c=document.createElement("button");c.className="chip";c.textContent=e.t;c.setAttribute("aria-pressed","false");
-  c.addEventListener("click",()=>{fav=i;chips.querySelectorAll(".chip").forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));copy.disabled=false;out.hidden=true});chips.appendChild(c)});
-copy.addEventListener("click",async()=>{
-  if(fav==null)return;
-  const txt="הפרק שהכי אהבתי בעונה שלי: "+EPS[fav].t+" 🪷";
-  out.hidden=false;
-  try{await navigator.clipboard.writeText(txt);out.textContent="הועתק. אפשר להדביק לי בוואטסאפ: "+txt}
-  catch(e){out.textContent=txt;const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r)}
-});
+  c.onclick=()=>{fav=i;chips.querySelectorAll(".chip").forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));copy.disabled=false;out.hidden=true};chips.appendChild(c)});
+copy.onclick=async()=>{if(fav==null)return;const txt="הפרק שהכי אהבתי בעונה שלי: "+EPS[fav].t+" 🪷";out.hidden=false;
+  try{await navigator.clipboard.writeText(txt);out.textContent="הועתק ✓ אפשר להדביק לי בוואטסאפ: "+txt}
+  catch(e){out.textContent=txt;const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+document.getElementById("again").onclick=()=>{seen=0;try{localStorage.setItem("pz-seen","0")}catch(e){}render(null);scrollTo({top:0,behavior:"smooth"})};
 render(null);
 </script>
+
 </body></html>
